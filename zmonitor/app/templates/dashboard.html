@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Tableau de bord</h2>
+
+<section>
+    <h3>CPU</h3>
+    <p>Global : <span id="cpu-total">...</span>%</p>
+    <ul id="cpu-cores"></ul>
+</section>
+
+<section>
+    <h3>Mémoire</h3>
+    <p>Utilisation : <span id="mem-percent">...</span>%</p>
+    <p><span id="mem-used">...</span> Go / <span id="mem-total">...</span> Go</p>
+</section>
+
+<section>
+    <h3>Disque</h3>
+    <p>Utilisation : <span id="disk-percent">...</span>%</p>
+    <p><span id="disk-used">...</span> Go / <span id="disk-total">...</span> Go</p>
+</section>
+
+
+<section>
+    <h3>Processus</h3>
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>PID</th>
+                <th>Nom</th>
+                <th>Utilisateur</th>
+                <th>CPU %</th>
+                <th>RAM %</th>
+                <th>Uptime (s)</th>
+            </tr>
+        </thead>
+        <tbody id="process-table"></tbody>
+    </table>
+</section>
+
+<section>
+    <h3>Services Critiques</h3>
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>Service</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+        <tbody id="services-table"></tbody>
+    </table>
+</section>
+
+<section>
+    <h3>Ports Réseau</h3>
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>Port</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+        <tbody id="ports-table"></tbody>
+    </table>
+</section>
+{% endblock %}
+
+

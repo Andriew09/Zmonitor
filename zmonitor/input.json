@@ -1,0 +1,8 @@
+{
+  "services_critics": ["ssh", "nginx", "mysql", "docker"],
+  "ports": [22, 80, 443, 3306],
+  "thresholds": {
+    "cpu": 90,
+    "memory_free": 10
+  }
+}

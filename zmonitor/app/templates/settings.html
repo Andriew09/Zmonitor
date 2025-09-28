@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Paramètres de surveillance</h2>
+
+<form id="config-form">
+  <label>Services (séparés par des virgules):</label><br>
+  <input type="text" id="services" style="width:80%"><br><br>
+
+  <label>Ports (séparés par des virgules):</label><br>
+  <input type="text" id="ports" style="width:80%"><br><br>
+
+  <label>Seuil CPU (ex: 90):</label><br>
+  <input type="number" id="threshold-cpu" min="0" max="100"><br><br>
+
+  <label>Seuil mémoire libre en % (ex: 10):</label><br>
+  <input type="number" id="threshold-mem" min="0" max="100"><br><br>
+
+  <button type="submit">Enregistrer</button>
+</form>
+
+<div id="msg"></div>
+
+<script>
+async function loadConfig() {
+  const r = await fetch("/api/config");
+  const cfg = await r.json();
+
+  document.getElementById("services").value = (cfg.services_critics || []).join(",");
+  document.getElementById("ports").value = (cfg.ports || []).join(",");
+  const th = cfg.thresholds || {};
+  document.getElementById("threshold-cpu").value = th.cpu || "";
+  document.getElementById("threshold-mem").value = th.memory_free || "";
+}
+
+document.getElementById("config-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const services = document.getElementById("services").value.split(",").map(s => s.trim()).filter(Boolean);
+  const ports = document.getElementById("ports").value.split(",").map(s => s.trim()).filter(Boolean).map(Number).filter(n => !Number.isNaN(n));
+  const cpu = Number(document.getElementById("threshold-cpu").value) || 0;
+  const mem = Number(document.getElementById("threshold-mem").value) || 0;
+
+  const payload = {
+    services_critics: services,
+    ports: ports,
+    thresholds: { cpu: cpu, memory_free: mem }
+  };
+
+  const resp = await fetch("/api/config", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+
+  const data = await resp.json();
+  const msg = document.getElementById("msg");
+  if (resp.ok) {
+    msg.innerText = "Configuration enregistrée.";
+  } else {
+    msg.innerText = "Erreur: " + (data.error || resp.status);
+  }
+});
+
+loadConfig();
+</script>
+{% endblock %}
