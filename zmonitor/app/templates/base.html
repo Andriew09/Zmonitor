@@ -4,10 +4,19 @@
     <meta charset="UTF-8">
     <title>Zmonitor</title>
     <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    {% block extra_css %}{% endblock %}
+
 </head>
 <body>
     <header>
         <h1>Zmonitor - Outil de Monitoring</h1>
+        <nav>
+            <ul class="navbar">
+            <li><a href="http://127.0.0.1:5000/">📊 Tableau de bord</a></li>
+            <li><a href="http://127.0.0.1:5000/settings">⚙️ Paramètres</a></li>
+            </ul>
+        </nav>
     </header>
     <main>
         {% block content %}{% endblock %}

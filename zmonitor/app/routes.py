@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, jsonify
 from .monitoring import get_cpu_usage, get_memory_usage, get_disk_usage
 from .processes import list_processes, check_services
 from .network import check_ports
-from config import load_config-
+from config import load_config
 from flask import request, redirect, url_for, flash
 
 

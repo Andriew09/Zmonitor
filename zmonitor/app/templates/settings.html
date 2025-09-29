@@ -1,6 +1,11 @@
 {% extends "base.html" %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='settings.css') }}">
+{% endblock %}
+
 {% block content %}
+
 <h2>Paramètres de surveillance</h2>
 
 <form id="config-form">

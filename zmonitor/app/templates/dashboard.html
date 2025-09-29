@@ -1,6 +1,11 @@
 {% extends "base.html" %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+{% endblock %}
+
 {% block content %}
+
 <h2>Tableau de bord</h2>
 
 <section>
@@ -21,10 +26,9 @@
     <p><span id="disk-used">...</span> Go / <span id="disk-total">...</span> Go</p>
 </section>
 
-
 <section>
     <h3>Processus</h3>
-    <table border="1" cellpadding="5">
+    <table>
         <thead>
             <tr>
                 <th>PID</th>
@@ -41,7 +45,7 @@
 
 <section>
     <h3>Services Critiques</h3>
-    <table border="1" cellpadding="5">
+    <table>
         <thead>
             <tr>
                 <th>Service</th>
@@ -54,7 +58,7 @@
 
 <section>
     <h3>Ports Réseau</h3>
-    <table border="1" cellpadding="5">
+    <table>
         <thead>
             <tr>
                 <th>Port</th>
@@ -65,5 +69,3 @@
     </table>
 </section>
 {% endblock %}
-
-
